@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جاري تجهيز الرابط - ModZone</title>
+    <style>
+        body { background: #0b0f19; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #161b2a; padding: 30px; border-radius: 20px; text-align: center; width: 90%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        #timer { font-size: 50px; font-weight: bold; color: #10b981; margin: 20px 0; }
+        .btn { display: none; background: #6366f1; color: #fff; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-weight: bold; width: 100%; box-sizing: border-box; }
+        h1 { font-size: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>جاري تجهيز رابط التحميل...</h1>
+    <div id="timer">15</div>
+    <a id="downloadBtn" class="btn" href="#">تحميل الملف الآن 🚀</a>
+</div>
+
+<script>
+    // جلب الرابط من الرابط الأساسي
+    const params = new URLSearchParams(window.location.search);
+    const targetUrl = params.get('url');
+    
+    // لو مفيش رابط، يرجع للرئيسية
+    if(!targetUrl) { window.location.href = "https://m0dzone.blogspot.com"; }
+
+    var timeLeft = 15;
+    var timerEl = document.getElementById("timer");
+    var btn = document.getElementById("downloadBtn");
+
+    var interval = setInterval(() => {
+        timeLeft--;
+        timerEl.innerHTML = timeLeft;
+        if(timeLeft <= 0) {
+            clearInterval(interval);
+            timerEl.style.display = "none";
+            btn.style.display = "block";
+            btn.href = targetUrl;
+        }
+    }, 1000);
+</script>
+</body>
+</html>
